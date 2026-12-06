@@ -1,0 +1,35 @@
+name = "subdomain-nic"
+main = "src/index.ts"
+compatibility_date = "2026-12-06"
+
+# D1 database. Run `npm run db:create`, then paste the returned database_id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "subdomain-nic-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+# Scheduled jobs: daily expiry / grace release scan.
+[triggers]
+crons = [ "0 2 * * *" ]
+
+# Non-secret defaults go here. Secrets (OIDC_CLIENT_SECRET, ADMIN_PASSWORD,
+# COOKIE_SECRET, CF_API_TOKEN, etc.) are set with `wrangler secret put`,
+# never committed to this file.
+[vars]
+BASE_DOMAIN = "aaa.com"
+PROVIDER_NAME = "oidc-9vg"
+SITE_NAME = "Subdomain NIC"
+# Fixed OIDC provider endpoints (auth.9vg.net). Override via Secret only if they change.
+OIDC_ISSUER = "https://auth.9vg.net"
+OIDC_AUTHORIZE_ENDPOINT = "https://auth.9vg.net/authorize"
+OIDC_TOKEN_ENDPOINT = "https://auth.9vg.net/token"
+OIDC_USERINFO_ENDPOINT = "https://auth.9vg.net/userinfo"
+# Days a domain stays in grace after expiry before being released.
+GRACE_DAYS = "7"
+# Points granted for a successful invite payout, check-in, and new user bonus.
+NEW_USER_POINTS = "10"
+INVITE_REWARD_POINTS = "20"
+CHECKIN_BASE_POINTS = "5"
+# Points cost to register one subdomain, and per renewal day.
+REGISTER_COST_POINTS = "0"
+RENEW_COST_PER_DAY = "1"

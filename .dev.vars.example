@@ -1,0 +1,22 @@
+# Copy to .dev.vars for local development. Do NOT commit .dev.vars.
+# Production secrets: `wrangler secret put <NAME>`
+
+# --- OIDC provider (https://auth.9vg.net) ---
+OIDC_ISSUER=https://auth.9vg.net
+OIDC_AUTHORIZE_ENDPOINT=https://auth.9vg.net/authorize
+OIDC_TOKEN_ENDPOINT=https://auth.9vg.net/token
+OIDC_USERINFO_ENDPOINT=https://auth.9vg.net/userinfo
+OIDC_CLIENT_ID=your-client-id
+OIDC_CLIENT_SECRET=your-client-secret
+OIDC_REDIRECT_URI=http://localhost:8787/auth/callback
+
+# --- Admin panel ---
+ADMIN_PASSWORD=change-me-to-a-long-random-password
+
+# --- Session / cookie signing (independent random string, >= 32 chars) ---
+COOKIE_SECRET=change-me-to-another-long-random-secret
+
+# --- Cloudflare DNS API (runtime DNS record management) ---
+# Token scoped to the base zone, Zone -> DNS -> Edit only.
+CF_API_TOKEN=your-cloudflare-dns-edit-token
+CF_ZONE_ID=your-zone-id
